@@ -2,7 +2,7 @@
     "name": "mso-conditionals",
     "displayName": "MSO Conditional Comments",
     "description": "IntelliSense for MSO (Outlook) conditional comments in HTML email — hover translations, completions, and more.",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "publisher": "joernberkefeld",
     "author": "Jörn Berkefeld",
     "license": "MIT",

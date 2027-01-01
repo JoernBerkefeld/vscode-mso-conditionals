@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.1] — 2027-01-01
+
+### Added
+
+- The extension now has its own logo: an envelope in square brackets. You see it in the Marketplace and in the Extensions view.
+
+### Fixed
+
+- Completions now appear when you type `<!--[` or `<![`. Before, VS Code filtered them all out.
+- Inserting a completion no longer leaves an extra `]-->` behind.
+- The README names the characters that really open the list.
+
 ## [1.3.0] — 2027-01-01
 
 ### Added
