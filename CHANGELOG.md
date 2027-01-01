@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0] — 2027-01-01
+
+### Added
+
+- Internet Explorer conditions such as `<!--[if IE]>`, `<!--[if gte IE 9]>` and `<!--[if (gte mso 9)|(IE)]>` are now accepted and no longer marked as errors. Hovering over them shows a translation.
+
+### Changed
+
+- Error messages for typos, unknown operators, missing version numbers and unknown versions now say what to use instead.
+
+### Dependencies
+
+- Update `mso-conditional-parser` from 1.0.0 to 2.0.1
+
 ## [1.2.0] — 2026-09-09
 
 ### Changed

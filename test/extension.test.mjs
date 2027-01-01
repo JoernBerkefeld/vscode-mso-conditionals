@@ -280,6 +280,12 @@ describe('diagnostics-core — scanDocument', () => {
         assert.match(result[0].message, /'mso'/);
     });
 
+    it('accepts Internet Explorer conditions', () => {
+        for (const condition of ['IE', '!IE', 'IE 9', 'gte IE 9', '(gte mso 9)|(IE)']) {
+            assert.deepEqual(scanDocument([`<!--[if ${condition}]>`, '<![endif]-->']), []);
+        }
+    });
+
     it('returns a warning for an unclosed opener', () => {
         const lines = ['<!--[if mso]>', '<p>Hello</p>'];
         const result = scanDocument(lines);
