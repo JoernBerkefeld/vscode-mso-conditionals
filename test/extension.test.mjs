@@ -275,7 +275,9 @@ describe('diagnostics-core — scanDocument', () => {
         const result = scanDocument(lines);
         assert.equal(result.length, 1);
         assert.equal(result[0].severity, 'error');
-        assert.ok(result[0].message.includes("Typo detected: 'mos' should be 'mso'"));
+        // The wording comes from mso-conditional-parser and differs between its versions.
+        assert.match(result[0].message, /'mos'/);
+        assert.match(result[0].message, /'mso'/);
     });
 
     it('returns a warning for an unclosed opener', () => {
