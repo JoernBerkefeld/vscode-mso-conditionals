@@ -152,6 +152,66 @@ describe('completion — trigger prefix regex', () => {
     });
 });
 
+// ── Completion — items VS Code can show and insert ───────────────────────────
+
+describe('completion — provided items', () => {
+    let provider;
+
+    before(async () => {
+        const { MsoCompletionProvider } = await import('../src/completion.ts');
+        provider = new MsoCompletionProvider();
+    });
+
+    /**
+     * Runs the provider with the cursor at the `|` in a line.
+     *
+     * @param {string} line - Line text with a `|` at the cursor.
+     * @returns {object[] | undefined} The completion items.
+     */
+    function complete(line) {
+        return provider.provideCompletionItems(document([line.replace('|', '')]), {
+            line: 0,
+            character: line.indexOf('|'),
+        });
+    }
+
+    for (const prefix of ['<!--[', '<![']) {
+        it(`filter text of every item starts with the typed ${prefix}`, () => {
+            const items = complete(`<td>${prefix}|`);
+            assert.equal(items.length, MSO_SNIPPETS.length);
+            for (const item of items) {
+                assert.ok(item.filterText.startsWith(`${prefix}if `), item.filterText);
+            }
+        });
+    }
+
+    it('labels start with the text that gets inserted', () => {
+        for (const item of complete('<!--[|')) {
+            assert.ok(item.label.startsWith('<!--[if '), item.label);
+        }
+    });
+
+    for (const [line, kept] of [
+        ['<td><!--[|]--></td>', '<td></td>'],
+        ['<td><!--[|</td>', '<td></td>'],
+        ['<![|]', ''],
+        ['<!--[|-->', ''],
+        ['<!--[| text -->', ' text -->'],
+    ]) {
+        it(`replaces the prefix and only the auto-closed characters in ${line}`, () => {
+            const text = line.replace('|', '');
+            for (const { range } of complete(line)) {
+                const rest = text.slice(0, range.startCharacter) + text.slice(range.endCharacter);
+                assert.equal(rest, kept);
+            }
+        });
+    }
+
+    it('offers nothing after other text', () => {
+        assert.equal(complete('<div|'), undefined);
+    });
+});
+
 // ── Hover — additional regex coverage ────────────────────────────────────────
 
 describe('hover — additional regex detection', () => {

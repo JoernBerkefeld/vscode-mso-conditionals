@@ -92,9 +92,17 @@ export const languages = {
 
 export class Hover {}
 export class MarkdownString {}
-export class CompletionItem {}
-export const CompletionItemKind = {};
-export class SnippetString {}
+export class CompletionItem {
+    constructor(label, kind) {
+        Object.assign(this, { label, kind });
+    }
+}
+export const CompletionItemKind = { Snippet: 14 };
+export class SnippetString {
+    constructor(value) {
+        this.value = value;
+    }
+}
 
 export function __setTelemetryEnabled(enabled) {
     env.isTelemetryEnabled = enabled;

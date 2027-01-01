@@ -11,6 +11,14 @@
 export const TRIGGER_PREFIX_RE = /<!--\[$|<!\[$/;
 
 /**
+ * Closing characters VS Code adds right after the cursor while the prefix is typed
+ * (`]`, `-->` or both). Every snippet brings its own, so these have to be replaced too.
+ *
+ * @type {RegExp}
+ */
+export const AUTO_CLOSED_SUFFIX_RE = /^(?:\](?:-->)?|-->)/;
+
+/**
  * Completion snippets for common MSO conditional comment patterns.
  * Each `body` starts with `[if …]` — the leading `<!--` is prepended at runtime.
  *
