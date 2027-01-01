@@ -894,3 +894,14 @@ describe('diagnostics-timer — unref portability', () => {
         unrefIfSupported(123);
     });
 });
+
+// ── Package manifest ──────────────────────────────────────────────────────
+
+describe('package manifest', () => {
+    it('points the icon at a PNG file that exists', () => {
+        const root = new URL('../', import.meta.url);
+        const { icon } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+        const signature = readFileSync(new URL(icon, root)).subarray(1, 4).toString('latin1');
+        assert.equal(signature, 'PNG');
+    });
+});
