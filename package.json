@@ -27,6 +27,7 @@
         "html-email",
         "hover"
     ],
+    "icon": "resources/images/mso-conditionals-256.png",
     "engines": {
         "vscode": "^1.101.0"
     },
