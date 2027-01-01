@@ -28,15 +28,17 @@ Errors and warnings appear directly in the editor without requiring an ESLint se
 
 ### Completions
 
-Type `<!--[if` or `<![if` to trigger snippet completions for the most common MSO conditional patterns:
+Type `<!--[` or `<![` to get snippets for the most common MSO conditional patterns. Keep typing to narrow the list, for example `<!--[if gte`. Each snippet inserts the opening and the closing comment and puts the cursor between them:
 
-| Trigger | Description |
+| Condition | Visible in |
 |---|---|
-| `mso-all` | Target all Outlook versions |
-| `mso-gte` | Target Outlook greater than or equal to a version |
-| `mso-not` | Hide from all Outlook versions |
-| `mso-hidden-start` | Downlevel-hidden block — hidden from Outlook |
-| `mso-hidden-end` | Close a downlevel-hidden block |
+| `if mso` | All Outlook versions |
+| `if !mso` | Every client except Outlook |
+| `if gte mso 16` | Outlook 2016, 2019, and 365 |
+| `if (gte mso 9)&(lte mso 15)` | Outlook 2000 through 2013 |
+| `if lt mso 16` | Outlook versions before 2016 |
+| `if mso 12` | Outlook 2007 only |
+| `if gte mso 14` | Outlook 2010, 2013, 2016, 2019, and 365 |
 
 ## Supported file types
 
