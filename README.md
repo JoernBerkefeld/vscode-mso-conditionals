@@ -1,5 +1,7 @@
 # MSO Conditional Comments — VS Code Extension
 
+<img src="https://raw.githubusercontent.com/JoernBerkefeld/vscode-mso-conditionals/main/resources/images/mso-conditionals-256.png" alt="MSO Conditional Comments logo" width="128" height="128">
+
 IntelliSense for **MSO (Outlook) conditional comments** in HTML email — hover translations, completions, and inline diagnostics.
 
 ## Features
